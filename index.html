@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動程式設計_12345</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/zhuyin-html@1.0.0/dist/index.umd.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header with title and Tamkang link button -->
+        <header class="header">
+            <a href="https://www.et.tku.edu.tw/" target="_blank" class="tamkang-btn">
+                淡江教科系
+            </a>
+            <h1 class="title">互動程式設計_12345</h1>
+        </header>
+
+        <!-- Control buttons -->
+        <div class="control-panel">
+            <button 
+                class="control-btn" 
+                @click="toggleTimeMode"
+                :class="{ active: isCountdown }"
+            >
+                {{ isCountdown ? '倒數計時' : '現在時間' }}
+            </button>
+            <button 
+                class="control-btn" 
+                @click="toggleZhuyin"
+                :class="{ active: showZhuyin }"
+            >
+                {{ showZhuyin ? '加注音' : '無注音' }}
+            </button>
+            <button 
+                class="control-btn" 
+                @click="toggleDarkMode"
+                :class="{ active: isDarkMode }"
+            >
+                {{ isDarkMode ? '黑底白字' : '白底黑字' }}
+            </button>
+        </div>
+
+        <!-- Time display -->
+        <div class="time-display-container">
+            <div v-if="isCountdown" class="time-display countdown">
+                <span class="time-value">{{ countdownDisplay }}</span>
+                <div class="countdown-controls">
+                    <button @click="startCountdown" v-if="!countdownRunning">開始</button>
+                    <button @click="pauseCountdown" v-if="countdownRunning">暫停</button>
+                    <button @click="resetCountdown">重置</button>
+                </div>
+            </div>
+            <div v-else class="time-display current-time">
+                <span class="time-value">{{ currentTime }}</span>
+            </div>
+        </div>
+
+        <!-- Input form section -->
+        <div class="form-section">
+            <div class="form-group">
+                <label for="exam-time">考試時間：</label>
+                <input 
+                    v-model="formData.examTime" 
+                    type="number" 
+                    id="exam-time"
+                    placeholder="請輸入分鐘數"
+                    @input="updateCountdownMinutes"
+                    min="0"
+                >
+                <span class="unit">分鐘</span>
+            </div>
+            <div class="form-group">
+                <label for="subject">科目：</label>
+                <input 
+                    v-model="formData.subject" 
+                    type="text" 
+                    id="subject"
+                    placeholder="請輸入科目名稱"
+                >
+            </div>
+            <div class="form-group">
+                <label for="teacher">監考老師：</label>
+                <input 
+                    v-model="formData.teacher" 
+                    type="text" 
+                    id="teacher"
+                    placeholder="請輸入老師名稱"
+                >
+            </div>
+        </div>
+
+        <!-- Display entered information -->
+        <div v-if="showInfo" class="info-display">
+            <div class="info-item">
+                <span class="info-label">科目：</span>
+                <span class="info-value" :innerHTML="getDisplayText(formData.subject)"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">監考老師：</span>
+                <span class="info-value" :innerHTML="getDisplayText(formData.teacher)"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">考試時間：</span>
+                <span class="info-value">{{ formData.examTime }} 分鐘</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

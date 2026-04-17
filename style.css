@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --text-color: #333333;
+    --bg-color: #ffffff;
+    --border-color: #ddd;
+    --button-hover: #2980b9;
+}
+
+body.dark-mode {
+    --text-color: #ffffff;
+    --bg-color: #1a1a1a;
+    --border-color: #444;
+    --button-hover: #5a9fd4;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s, color 0.3s;
+    padding: 10px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    position: relative;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tamkang-btn {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px 20px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.tamkang-btn:hover {
+    background-color: #c0392b;
+}
+
+.title {
+    color: white;
+    font-size: 32px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Control panel */
+.control-panel {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.control-btn:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn.active {
+    background-color: #e74c3c;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+}
+
+/* Time display */
+.time-display-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.time-display {
+    padding: 40px;
+    background-color: var(--secondary-color);
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+}
+
+.time-value {
+    display: block;
+    font-size: 60px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-family: 'Courier New', monospace;
+}
+
+.countdown-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.countdown-controls button {
+    padding: 10px 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.countdown-controls button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Form section */
+.form-section {
+    background-color: var(--bg-color);
+    padding: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    font-weight: bold;
+    min-width: 100px;
+}
+
+.form-group input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.form-group .unit {
+    min-width: 40px;
+}
+
+/* Info display */
+.info-display {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: bold;
+}
+
+.info-value {
+    text-align: right;
+    flex: 1;
+    margin-left: 10px;
+    word-break: break-word;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 5px;
+    }
+
+    .header {
+        padding: 15px;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .tamkang-btn {
+        position: static;
+        transform: none;
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .control-panel {
+        margin-bottom: 20px;
+        gap: 8px;
+    }
+
+    .control-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .time-display {
+        padding: 30px;
+        min-width: 250px;
+    }
+
+    .time-value {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .countdown-controls button {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    .form-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 12px;
+    }
+
+    .form-group label {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .form-group input {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .info-display {
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    .info-item {
+        flex-direction: column;
+    }
+
+    .info-value {
+        text-align: left;
+        margin-left: 0;
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 18px;
+    }
+
+    .control-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .time-display {
+        padding: 20px;
+        min-width: 200px;
+    }
+
+    .time-value {
+        font-size: 36px;
+    }
+
+    .form-group label {
+        font-size: 14px;
+    }
+}
